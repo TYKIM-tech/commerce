@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeCoding: Start Your Journey</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #ffffff;
+            --foreground: #1a1a1a;
+            --card: #fafafa;
+            --card-foreground: #1a1a1a;
+            --primary: #0891b2;
+            --primary-foreground: #ffffff;
+            --secondary: #059669;
+            --secondary-foreground: #ffffff;
+            --muted: #f5f5f5;
+            --muted-foreground: #737373;
+            --border: #e5e5e5;
+            --ring: rgba(8, 145, 178, 0.5);
+            --radius: 0.5rem;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+            border-bottom: 1px solid var(--border);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            height: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 2rem;
+            height: 2rem;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--foreground);
+        }
+
+        .nav {
+            display: none;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav a {
+            color: var(--foreground);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--primary);
+        }
+
+        @media (min-width: 768px) {
+            .nav {
+                display: flex;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, rgba(8, 145, 178, 0.1), rgba(5, 150, 105, 0.1));
+            padding: 4rem 0 6rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            text-wrap: balance;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            text-wrap: pretty;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 3.75rem;
+            }
+            .hero p {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 500;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .btn-primary:hover {
+            background-color: #0e7490;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--foreground);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--muted);
+        }
+
+        .btn-full {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .btn-full:hover {
+            background-color: #0e7490;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 3fr 1fr;
+            }
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--muted-foreground);
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image {
+            aspect-ratio: 16/9;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0;
+        }
+
+        .card-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: calc(var(--radius) - 2px);
+        }
+
+        .badge-secondary {
+            background-color: var(--muted);
+            color: var(--muted-foreground);
+        }
+
+        .badge-default {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .badge-outline {
+            background-color: transparent;
+            color: var(--foreground);
+            border: 1px solid var(--border);
+        }
+
+        .read-time {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.4;
+            text-wrap: balance;
+        }
+
+        .card-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .card-description {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            line-height: 1.6;
+            text-wrap: pretty;
+            margin-bottom: 1rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem 1.5rem 0;
+        }
+
+        .sidebar-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .sidebar-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* Search */
+        .search-container {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1rem;
+            height: 1rem;
+            color: var(--muted-foreground);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: var(--background);
+            font-size: 0.875rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--ring);
+        }
+
+        /* Categories */
+        .categories-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .category-item:hover {
+            background-color: var(--muted);
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .category-icon {
+            width: 1rem;
+            height: 1rem;
+            color: var(--primary);
+        }
+
+        .category-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Trending */
+        .trending-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .trending-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .trending-item:hover {
+            background-color: var(--muted);
+        }
+
+        .trending-number {
+            flex-shrink: 0;
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .trending-text {
+            font-size: 0.875rem;
+            line-height: 1.6;
+            text-wrap: pretty;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--muted);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--primary);
+        }
+
+        .footer-brand-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .footer-description {
+            color: var(--muted-foreground);
+            text-wrap: pretty;
+            line-height: 1.6;
+        }
+
+        .footer-section h3 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--muted-foreground);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-social {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-social-icon {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--muted-foreground);
+        }
+
+        /* Icons (simplified SVG icons) */
+        .icon {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16,18 22,12 16,6"></polyline>
+                        <polyline points="8,6 2,12 8,18"></polyline>
+                    </svg>
+                    <span class="logo-text">VibeCoding</span>
+                </div>
+                <nav class="nav">
+                    <a href="#">Home</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Resources</a>
+                    <a href="#">Community</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>VibeCoding: Start Your Journey</h1>
+            <p>Welcome to the friendliest place to learn coding! We break down complex concepts into simple, easy-to-follow tutorials perfect for absolute beginners.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Start Learning</a>
+                <a href="#" class="btn btn-outline">Browse Tutorials</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="content-grid">
+            <!-- Main Content Area -->
+            <main>
+                <div class="section-header">
+                    <h2>Latest Tutorials</h2>
+                    <p>Fresh content to help you grow as a developer</p>
+                </div>
+
+                <div class="blog-grid">
+                    <!-- Blog Post 1 -->
+                    <article class="card">
+                        <div class="card-image">
+                            <img src="html-code-on-computer-screen-with-colorful-syntax-.jpg" alt="Your First HTML Page: A Complete Beginner's Guide">
+                        </div>
+                        <header class="card-header">
+                            <div class="card-badges">
+                                <span class="badge badge-secondary">HTML</span>
+                                <span class="badge badge-default">Beginner</span>
+                                <span class="read-time">5 min read</span>
+                            </div>
+                            <h3 class="card-title">Your First HTML Page: A Complete Beginner's Guide</h3>
+                        </header>
+                        <div class="card-content">
+                            <p class="card-description">Learn how to create your very first HTML page from scratch. We'll cover basic tags, structure, and best practices.</p>
+                            <a href="#" class="btn btn-full">Read More</a>
+                        </div>
+                    </article>
+
+                    <!-- Blog Post 2 -->
+                    <article class="card">
+                        <div class="card-image">
+                            <img src="css-styling-code-with-colorful-website-design-mock.jpg" alt="CSS Basics: Making Your Website Beautiful">
+                        </div>
+                        <header class="card-header">
+                            <div class="card-badges">
+                                <span class="badge badge-secondary">CSS</span>
+                                <span class="badge badge-default">Beginner</span>
+                                <span class="read-time">8 min read</span>
+                            </div>
+                            <h3 class="card-title">CSS Basics: Making Your Website Beautiful</h3>
+                        </header>
+                        <div class="card-content">
+                            <p class="card-description">Discover how to style your HTML with CSS. Learn about colors, fonts, layouts, and responsive design fundamentals.</p>
+                            <a href="#" class="btn btn-full">Read More</a>
+                        </div>
+                    </article>
+
+                    <!-- Blog Post 3 -->
+                    <article class="card">
+                        <div class="card-image">
+                            <img src="javascript-code-with-variables-highlighted-on-dark.jpg" alt="JavaScript Variables Explained Simply">
+                        </div>
+                        <header class="card-header">
+                            <div class="card-badges">
+                                <span class="badge badge-secondary">JavaScript</span>
+                                <span class="badge badge-default">Beginner</span>
+                                <span class="read-time">6 min read</span>
+                            </div>
+                            <h3 class="card-title">JavaScript Variables Explained Simply</h3>
+                        </header>
+                        <div class="card-content">
+                            <p class="card-description">Understanding variables is crucial for programming. Learn about let, const, var and when to use each one.</p>
+                            <a href="#" class="btn btn-full">Read More</a>
+                        </div>
+                    </article>
+
+                    <!-- Blog Post 4 -->
+                    <article class="card">
+                        <div class="card-image">
+                            <img src="interactive-button-with-hover-effects-and-click-an.jpg" alt="Building Your First Interactive Button">
+                        </div>
+                        <header class="card-header">
+                            <div class="card-badges">
+                                <span class="badge badge-secondary">Projects</span>
+                                <span class="badge badge-default">Beginner</span>
+                                <span class="read-time">10 min read</span>
+                            </div>
+                            <h3 class="card-title">Building Your First Interactive Button</h3>
+                        </header>
+                        <div class="card-content">
+                            <p class="card-description">Combine HTML, CSS, and JavaScript to create an interactive button that responds to user clicks.</p>
+                            <a href="#" class="btn btn-full">Read More</a>
+                        </div>
+                    </article>
+
+                    <!-- Blog Post 5 -->
+                    <article class="card">
+                        <div class="card-image">
+                            <img src="github-interface-with-code-repositories-and-versio.jpg" alt="Git and GitHub for Absolute Beginners">
+                        </div>
+                        <header class="card-header">
+                            <div class="card-badges">
+                                <span class="badge badge-secondary">Tools</span>
+                                <span class="badge badge-default">Beginner</span>
+                                <span class="read-time">12 min read</span>
+                            </div>
+                            <h3 class="card-title">Git and GitHub for Absolute Beginners</h3>
+                        </header>
+                        <div class="card-content">
+                            <p class="card-description">Learn version control basics and how to use GitHub to store and share your code projects safely.</p>
+                            <a href="#" class="btn btn-full">Read More</a>
+                        </div>
+                    </article>
+
+                    <!-- Blog Post 6 -->
+                    <article class="card">
+                        <div class="card-image">
+                            <img src="simple-to-do-list-web-app-interface-with-checkboxe.jpg" alt="Creating a Simple To-Do List App">
+                        </div>
+                        <header class="card-header">
+                            <div class="card-badges">
+                                <span class="badge badge-secondary">Projects</span>
+                                <span class="badge badge-outline">Intermediate</span>
+                                <span class="read-time">15 min read</span>
+                            </div>
+                            <h3 class="card-title">Creating a Simple To-Do List App</h3>
+                        </header>
+                        <div class="card-content">
+                            <p class="card-description">Build your first complete web application! A step-by-step guide to creating a functional to-do list.</p>
+                            <a href="#" class="btn btn-full">Read More</a>
+                        </div>
+                    </article>
+                </div>
+            </main>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Search Bar -->
+                <div class="sidebar-card">
+                    <div class="sidebar-header">
+                        <h3 class="sidebar-title">Search Tutorials</h3>
+                    </div>
+                    <div class="sidebar-content">
+                        <div class="search-container">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input type="text" class="search-input" placeholder="Search for tutorials...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div class="sidebar-card">
+                    <div class="sidebar-header">
+                        <h3 class="sidebar-title">Categories</h3>
+                    </div>
+                    <div class="sidebar-content">
+                        <div class="categories-list">
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="16,18 22,12 16,6"></polyline>
+                                        <polyline points="8,6 2,12 8,18"></polyline>
+                                    </svg>
+                                    <span class="category-name">HTML</span>
+                                </div>
+                                <span class="badge badge-outline">12</span>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"></polygon>
+                                    </svg>
+                                    <span class="category-name">CSS</span>
+                                </div>
+                                <span class="badge badge-outline">8</span>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                    </svg>
+                                    <span class="category-name">JavaScript</span>
+                                </div>
+                                <span class="badge badge-outline">15</span>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                    </svg>
+                                    <span class="category-name">Projects</span>
+                                </div>
+                                <span class="badge badge-outline">6</span>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                    </svg>
+                                    <span class="category-name">Tools</span>
+                                </div>
+                                <span class="badge badge-outline">4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trending Posts -->
+                <div class="sidebar-card">
+                    <div class="sidebar-header">
+                        <h3 class="sidebar-title">Trending Posts</h3>
+                    </div>
+                    <div class="sidebar-content">
+                        <div class="trending-list">
+                            <div class="trending-item">
+                                <div class="trending-number">1</div>
+                                <span class="trending-text">Your First HTML Page: A Complete Beginner's Guide</span>
+                            </div>
+                            <div class="trending-item">
+                                <div class="trending-number">2</div>
+                                <span class="trending-text">CSS Flexbox Made Easy</span>
+                            </div>
+                            <div class="trending-item">
+                                <div class="trending-number">3</div>
+                                <span class="trending-text">JavaScript Functions Explained</span>
+                            </div>
+                            <div class="trending-item">
+                                <div class="trending-number">4</div>
+                                <span class="trending-text">Setting Up Your Development Environment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-grid">
+                    <div>
+                        <div class="footer-brand">
+                            <svg class="footer-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16,18 22,12 16,6"></polyline>
+                                <polyline points="8,6 2,12 8,18"></polyline>
+                            </svg>
+                            <span class="footer-brand-text">VibeCoding</span>
+                        </div>
+                        <p class="footer-description">
+                            Making coding accessible and fun for everyone. Join thousands of beginners who started their programming journey with us.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>Quick Links</h3>
+                        <div class="footer-links">
+                            <a href="#">About</a>
+                            <a href="#">Contact</a>
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Connect</h3>
+                        <div class="footer-links">
+                            <a href="#" class="footer-social">
+                                <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="#" class="footer-social">
+                                <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                <span>Community</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 VibeCoding. Made with ❤️ for aspiring developers.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
